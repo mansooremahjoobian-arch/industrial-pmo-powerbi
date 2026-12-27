@@ -1,0 +1,44 @@
+// Budget at completion
+Budget at completion = SUM(Projects[BAC])
+
+// Planned value
+Planned value = SUM(Progress[PV])
+
+// Earned value
+Earned value = SUM(Progress[EV])
+
+// Actual cost
+Actual cost = SUM(Progress[AC])
+
+// Cumulative PV
+Cumulative PV = VAR EndMonth = MAX(Periods[Month]) RETURN CALCULATE([Planned value], FILTER(ALL(Periods), Periods[Month] <= EndMonth))
+
+// Cumulative EV
+Cumulative EV = VAR EndMonth = MAX(Periods[Month]) RETURN CALCULATE([Earned value], FILTER(ALL(Periods), Periods[Month] <= EndMonth))
+
+// Cumulative AC
+Cumulative AC = VAR EndMonth = MAX(Periods[Month]) RETURN CALCULATE([Actual cost], FILTER(ALL(Periods), Periods[Month] <= EndMonth))
+
+// CPI
+CPI = DIVIDE([Cumulative EV], [Cumulative AC])
+
+// SPI
+SPI = DIVIDE([Cumulative EV], [Cumulative PV])
+
+// Cost variance
+Cost variance = [Cumulative EV] - [Cumulative AC]
+
+// Schedule variance
+Schedule variance = [Cumulative EV] - [Cumulative PV]
+
+// Forecast EAC
+Forecast EAC = SUMX(VALUES(Projects[Project ID]), DIVIDE(CALCULATE([Budget at completion]), CALCULATE([CPI])))
+
+// Forecast overrun
+Forecast overrun = [Forecast EAC] - [Budget at completion]
+
+// Projects at risk
+Projects at risk = COUNTROWS(FILTER(VALUES(Projects[Project ID]), CALCULATE([CPI]) < 0.9 || CALCULATE([SPI]) < 0.9)) + 0
+
+// Earned progress
+Earned progress = DIVIDE([Cumulative EV], [Budget at completion])

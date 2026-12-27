@@ -1,0 +1,9 @@
+Project ID,Project,Workstream,Country,BAC
+P01,Assembly line upgrade,Automation,Austria,620000
+P02,Warehouse automation,Automation,Germany,480000
+P03,Substation retrofit,Energy,Austria,760000
+P04,Solar integration,Energy,Germany,390000
+P05,Packaging retrofit,Manufacturing,Austria,270000
+P06,Quality inspection cell,Manufacturing,Germany,330000
+P07,Conveyor modernization,Automation,Austria,420000
+P08,Energy monitoring,Energy,Germany,230000
